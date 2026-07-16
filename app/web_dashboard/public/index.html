@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MessMate - Smart Campus Dining & Super Admin Cockpit</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        saffron: {
+                            50: '#fffbf0',
+                            100: '#fef1d0',
+                            500: '#E68A00',
+                            600: '#CC7A00',
+                            700: '#995C00',
+                        },
+                        cream: '#FCF9F5',
+                        slateDark: '#131924',
+                        surfaceLow: '#1A2333',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FCF9F5;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #131924;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #4B5563;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 min-h-screen overflow-y-auto bg-[#FCF9F5]">
+
+    <!-- ========================================== -->
+    <!-- 1. LANDING PAGE CONTAINER -->
+    <!-- ========================================== -->
+    <div id="landing-page-container" class="block w-full relative">
+        <!-- Modern Grid Background Pattern -->
+        <div class="absolute inset-0 bg-[radial-gradient(#E68A00_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03] pointer-events-none"></div>
+
+        <!-- Sticky Header / Nav -->
+        <header class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-100 z-50">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-saffron-500 to-amber-500 flex items-center justify-center shadow-md shadow-saffron-500/20">
+                        <span class="material-icons-round text-white text-2xl">restaurant</span>
+                    </div>
+                    <span class="font-display font-bold text-2xl text-slate-900 tracking-tight">Mess<span class="text-saffron-500">Mate</span></span>
+                </div>
+                
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#features" class="text-sm font-semibold text-slate-600 hover:text-saffron-500 transition-colors">Features</a>
+                    <a href="#about-us" class="text-sm font-semibold text-slate-600 hover:text-saffron-500 transition-colors">About Us</a>
+                    <a href="#download" class="text-sm font-semibold text-slate-600 hover:text-saffron-500 transition-colors">Download App</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-saffron-500 transition-colors">Contact Us</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <button class="btn-open-admin-login flex items-center gap-2 bg-slate-50 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-slate-150 transition-all border border-slate-200">
+                        <span class="material-icons-round text-sm">admin_panel_settings</span>
+                        <span>Admin Access</span>
+                    </button>
+                    <a href="/download-apk" class="flex items-center gap-2 bg-saffron-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-saffron-600 transition-all shadow-md shadow-saffron-500/10">
+                        <span class="material-icons-round text-sm">android</span>
+                        <span>Download Mobile App</span>
+                    </a>
+                </div>
+
+                <!-- Hamburger Button (Visible only on mobile/tablet) -->
+                <button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-all">
+                    <span class="material-icons-round text-slate-700 text-2xl">menu</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Drawer (Hidden by default) -->
+        <div id="mobile-menu" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex justify-end transition-opacity duration-300 opacity-0 pointer-events-none">
+            <!-- Drawer content -->
+            <div class="w-80 max-w-[85vw] bg-white h-full shadow-2xl p-6 flex flex-col gap-6 transform translate-x-full transition-transform duration-300 ease-out">
+                <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-xl text-slate-900">Navigation</span>
+                    <button id="mobile-menu-close" class="material-icons-round text-slate-500 hover:text-slate-800 text-2xl">close</button>
+                </div>
+                <nav class="flex flex-col gap-5 mt-4">
+                    <a href="#features" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-saffron-500 transition-colors py-1">Features</a>
+                    <a href="#about-us" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-saffron-500 transition-colors py-1">About Us</a>
+                    <a href="#download" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-saffron-500 transition-colors py-1">Download App</a>
+                    <a href="#contact" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-saffron-500 transition-colors py-1">Contact Us</a>
+                </nav>
+                <div class="border-t border-slate-100 pt-6 flex flex-col gap-4 mt-auto">
+                    <button class="btn-open-admin-login mobile-nav-link flex items-center justify-center gap-2 bg-slate-50 text-slate-700 font-bold text-sm py-3.5 rounded-xl hover:bg-slate-100 transition-all border border-slate-200">
+                        <span class="material-icons-round text-sm">admin_panel_settings</span>
+                        <span>Admin Access</span>
+                    </button>
+                    <a href="/download-apk" class="mobile-nav-link flex items-center justify-center gap-2 bg-saffron-500 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-saffron-600 transition-all shadow-md shadow-saffron-500/10">
+                        <span class="material-icons-round text-sm">android</span>
+                        <span>Download Mobile App</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-100 text-saffron-700 text-xs font-extrabold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-saffron-500 animate-ping"></span>
+                    <span>Version 1.2 Now Live</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl md:text-6xl text-slate-900 leading-[1.1] tracking-tight">
+                    Campus Dining,<br>
+                    <span class="bg-gradient-to-r from-saffron-500 to-amber-500 bg-clip-text text-transparent">Reimagined.</span>
+                </h1>
+
+                <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl">
+                    Skip the confusion. Check live daily menu updates, grade your meals, and manage your monthly cafeteria subscriptions securely from your mobile device with MessMate.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="/download-apk" class="flex items-center justify-center gap-3 bg-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl hover:bg-slate-800 transition-all shadow-lg shadow-slate-900/15">
+                        <span class="material-icons-round text-xl">file_download</span>
+                        <span>Get App for Android</span>
+                    </a>
+                    <button class="btn-open-admin-login flex items-center justify-center gap-3 bg-white text-slate-700 font-bold text-base px-8 py-4 rounded-2xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all">
+                        <span class="material-icons-round text-xl">admin_panel_settings</span>
+                        <span>Admin Cockpit</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Right Side: Spectacular Mobile Device Mockup (Mockup 1) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-72 md:w-80 h-[580px] bg-slate-950 rounded-[40px] p-3 shadow-2xl border-4 border-slate-900 ring-8 ring-slate-900/10">
+                    <!-- Notch/Speaker -->
+                    <div class="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-full z-20 flex items-center justify-center">
+                        <div class="w-12 h-1 bg-slate-800 rounded-full"></div>
+                    </div>
+
+                    <!-- Mockup Screen Content: Today's Menu -->
+                    <div class="w-full h-full bg-[#FCF9F5] rounded-[32px] overflow-hidden relative flex flex-col text-slate-800 select-none">
+                        <!-- Screen Header -->
+                        <div class="pt-8 pb-3 px-5 bg-gradient-to-r from-saffron-500 to-amber-500 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-icons-round text-lg">restaurant</span>
+                                <span class="font-display font-bold text-sm tracking-wide">MessMate Mobile</span>
+                            </div>
+                            <span class="material-icons-round text-lg">notifications_active</span>
+                        </div>
+
+                        <!-- Screen Main Scrollable View -->
+                        <div class="flex-1 p-4 space-y-4 overflow-y-auto overflow-hidden custom-scroll text-xs">
+                            <!-- Quick Greeting -->
+                            <div>
+                                <h4 class="font-bold text-slate-500">WELCOME BACK, STUDENT!</h4>
+                                <h3 class="font-display font-bold text-sm text-slate-800">Ramanujan Block C</h3>
+                            </div>
+
+                            <!-- Mock Canteen Card -->
+                            <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-slate-900 text-xs">Annapurna Veg Mess</span>
+                                    <span class="bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[10px] font-bold">OPEN</span>
+                                </div>
+                                <p class="text-[10px] text-slate-500">Today's Featured Menu Items:</p>
+                                <div class="grid grid-cols-3 gap-1.5 text-center">
+                                    <div class="bg-amber-50 rounded p-1.5">
+                                        <div class="font-bold text-[9px] text-amber-800">Breakfast</div>
+                                        <div class="text-[8px] text-slate-600">Dosa & Sambhar</div>
+                                    </div>
+                                    <div class="bg-indigo-50 rounded p-1.5">
+                                        <div class="font-bold text-[9px] text-indigo-800">Lunch</div>
+                                        <div class="text-[8px] text-slate-600">Butter Paneer</div>
+                                    </div>
+                                    <div class="bg-rose-50 rounded p-1.5">
+                                        <div class="font-bold text-[9px] text-rose-800">Dinner</div>
+                                        <div class="text-[8px] text-slate-600">Veg Biryani</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[9px] text-slate-400">
+                                    <span>Rating: 4.8 ★</span>
+                                    <span class="font-bold text-slate-700">₹3,000/mo</span>
+                                </div>
+                            </div>
+
+                            <!-- Subscription Card -->
+                            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-3 shadow-sm space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-[10px] uppercase text-saffron-400">ACTIVE SUBSCRIPTION</span>
+                                    <span class="material-icons-round text-xs">qr_code_2</span>
+                                </div>
+                                <div>
+                                    <div class="font-display font-extrabold text-sm">₹3,000 Paid</div>
+                                    <div class="text-[9px] text-slate-300">Valid till: Aug 15, 2026</div>
+                                </div>
+                                <div class="bg-slate-800/80 rounded px-2 py-1 flex items-center justify-between text-[8px]">
+                                    <span>RFID Code: MM_98442X</span>
+                                    <span class="text-emerald-400 font-bold">VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nav bar bottom -->
+                        <div class="h-12 bg-white border-t border-slate-100 flex items-center justify-around text-slate-400">
+                            <span class="material-icons-round text-saffron-500 text-lg">home</span>
+                            <span class="material-icons-round text-lg">restaurant_menu</span>
+                            <span class="material-icons-round text-lg">history</span>
+                            <span class="material-icons-round text-lg">account_circle</span>
+                        </div>
+                    </div>
+
+                    <!-- Glowing Aura Backdrops -->
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-saffron-500/10 to-amber-500/10 blur-xl rounded-[48px] -z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Showcase -->
+        <section id="features" class="max-w-7xl mx-auto px-6 py-20 space-y-12 bg-white border-y border-slate-100">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <h2 class="font-display font-extrabold text-3xl md:text-4xl text-slate-900">Engineered for Better Campus Living</h2>
+                <p class="text-slate-500 text-sm md:text-base">Say goodbye to paper meal-cards and long queues. MessMate coordinates the entire campus food pipeline beautifully.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Features Left Side: Mobile Mockup (Mockup 2) -->
+                <div class="lg:col-span-5 flex justify-center order-last lg:order-first">
+                    <div class="relative w-72 md:w-80 h-[580px] bg-slate-950 rounded-[40px] p-3 shadow-2xl border-4 border-slate-900 ring-8 ring-slate-900/10">
+                        <!-- Notch/Speaker -->
+                        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-full z-20 flex items-center justify-center">
+                            <div class="w-12 h-1 bg-slate-800 rounded-full"></div>
+                        </div>
+
+                        <!-- Mockup Screen Content: Review & Feedback Feed -->
+                        <div class="w-full h-full bg-[#FCF9F5] rounded-[32px] overflow-hidden relative flex flex-col text-slate-800 select-none">
+                            <!-- Screen Header -->
+                            <div class="pt-8 pb-3 px-5 bg-gradient-to-r from-saffron-500 to-amber-500 text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons-round text-lg">rate_review</span>
+                                    <span class="font-display font-bold text-sm tracking-wide">Meal Feedback</span>
+                                </div>
+                                <span class="material-icons-round text-lg">add_comment</span>
+                            </div>
+
+                            <!-- Screen Main View -->
+                            <div class="flex-1 p-4 space-y-3.5 overflow-y-auto overflow-hidden custom-scroll text-xs">
+                                <div>
+                                    <h4 class="font-bold text-slate-400 text-[9px] uppercase tracking-wider">ANNAPURNA VEG MESS</h4>
+                                    <h3 class="font-display font-bold text-xs text-slate-800">Recent Ratings</h3>
+                                </div>
+
+                                <!-- Review Item 1 -->
+                                <div class="bg-white rounded-xl p-3 border border-slate-100 space-y-1.5 shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-slate-800 text-[10px]">Riya Sharma</span>
+                                        <span class="text-amber-500 font-bold text-[9px]">★★★★★ 5.0</span>
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 leading-normal">
+                                        "Absolutely love the pure veg food here! Tastes just like home. Highly recommend."
+                                    </p>
+                                </div>
+
+                                <!-- Review Item 2 -->
+                                <div class="bg-white rounded-xl p-3 border border-slate-100 space-y-1.5 shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-slate-800 text-[10px]">Suresh Pillai</span>
+                                        <span class="text-amber-500 font-bold text-[9px]">★★★★☆ 4.0</span>
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 leading-normal">
+                                        "Authentic South Indian taste. Sambar could be a bit spicier, but idlis are super soft!"
+                                    </p>
+                                </div>
+
+                                <!-- Grade meal action mockup -->
+                                <div class="bg-gradient-to-tr from-amber-50 to-saffron-50 border border-saffron-100 rounded-xl p-3 space-y-1.5">
+                                    <div class="font-bold text-[9px] text-saffron-800 uppercase tracking-wider">Rate Today's Lunch</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex gap-0.5">
+                                            <span class="material-icons-round text-saffron-500 text-xs">star</span>
+                                            <span class="material-icons-round text-saffron-500 text-xs">star</span>
+                                            <span class="material-icons-round text-saffron-500 text-xs">star</span>
+                                            <span class="material-icons-round text-saffron-500 text-xs">star</span>
+                                            <span class="material-icons-round text-slate-300 text-xs">star</span>
+                                        </div>
+                                        <span class="text-[9px] font-bold text-saffron-700">4.0 Excellent</span>
+                                    </div>
+                                    <div class="bg-white border border-slate-100 rounded px-2 py-1 text-[8px] text-slate-400">
+                                        Paneer Masala is super fresh...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nav bar bottom -->
+                            <div class="h-12 bg-white border-t border-slate-100 flex items-center justify-around text-slate-400">
+                                <span class="material-icons-round text-lg">home</span>
+                                <span class="material-icons-round text-lg">restaurant_menu</span>
+                                <span class="material-icons-round text-saffron-500 text-lg">rate_review</span>
+                                <span class="material-icons-round text-lg">account_circle</span>
+                            </div>
+                        </div>
+
+                        <!-- Glowing Aura Backdrops -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-saffron-500/10 to-amber-500/10 blur-xl rounded-[48px] -z-10"></div>
+                    </div>
+                </div>
+
+                <!-- Features descriptive list -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Feature 1 -->
+                    <div class="flex items-start gap-5 bg-[#FCF9F5] p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-50 text-saffron-600 flex items-center justify-center font-bold flex-shrink-0">
+                            <span class="material-icons-round text-2xl">menu_book</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Live Menu Timelines</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Students can check exactly what food will be served for breakfast, lunch, and dinner, complete with ingredients and pricing tiers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="flex items-start gap-5 bg-[#FCF9F5] p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold flex-shrink-0">
+                            <span class="material-icons-round text-2xl">star_rate</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Direct Review Analytics</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Submit real-time ratings and comments on any meal. High-quality feedback loops help mess canteens continuously improve standards.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="flex items-start gap-5 bg-[#FCF9F5] p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold flex-shrink-0">
+                            <span class="material-icons-round text-2xl">admin_panel_settings</span>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Mess Owner Control</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Cafeteria managers receive a dashboard to toggle operational statuses, set custom monthly subscription prices, and review feedback logs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section with Mockup 3 -->
+        <section id="about-us" class="max-w-7xl mx-auto px-6 py-20 bg-[#FCF9F5]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- About Us descriptive content - Spans 7 cols now to look balanced and generous -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-100 text-saffron-700 text-xs font-extrabold uppercase tracking-wider">
+                        <span class="material-icons-round text-sm">info</span>
+                        <span>Our Mission</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-3xl md:text-5xl text-slate-900 leading-[1.15] tracking-tight">
+                        Bridging the Gap Between Hungry Students & Campus Canteens
+                    </h2>
+
+                    <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+                        At MessMate, we believe campus dining shouldn't be a source of daily friction. Traditional systems rely on paper tickets, rigid monthly coupons, and lack any real mechanism for student feedback. 
+                    </p>
+
+                    <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                        MessMate digitizes the entire loop. Students enjoy direct visibility into daily dynamic menus, select custom subscription models that suit their budgets, and possess a unique RFID digital QR pass for swift check-ins. Mess owners gain immediate access to rating analytics and a digital control board to handle their subscribers. Together, we build a seamless, modern, feedback-driven campus food ecosystem.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                        <div>
+                            <h4 class="font-display font-extrabold text-2xl text-saffron-500">100%</h4>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Contactless Check-In</p>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-2xl text-slate-900">4.8 ★</h4>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Average App Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Us Right Side: Mobile Mockup (Mockup 3 - Redesigned to show MessMate Info Screen) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 md:w-80 h-[580px] bg-slate-950 rounded-[44px] p-3 shadow-2xl border-4 border-slate-900 ring-8 ring-slate-900/10 transition-transform duration-500 hover:rotate-1 hover:scale-[1.02]">
+                        <!-- Notch/Speaker -->
+                        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-full z-20 flex items-center justify-center">
+                            <div class="w-12 h-1 bg-slate-800 rounded-full"></div>
+                        </div>
+
+                        <!-- Mockup Screen Content: About MessMate Info Center -->
+                        <div class="w-full h-full bg-slate-50 rounded-[32px] overflow-hidden relative flex flex-col text-slate-800 select-none">
+                            <!-- Screen Header -->
+                            <div class="pt-8 pb-3 px-5 bg-gradient-to-r from-saffron-500 to-amber-500 text-white flex items-center justify-between shadow-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons-round text-base">explore</span>
+                                    <span class="font-display font-bold text-xs tracking-wide">MessMate Info Center</span>
+                                </div>
+                                <span class="material-icons-round text-sm">info_outline</span>
+                            </div>
+
+                            <!-- Screen Main View -->
+                            <div class="flex-1 p-4 space-y-4 overflow-y-auto custom-scroll text-xs">
+                                <!-- App Branding Card inside Mockup -->
+                                <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center shadow-sm space-y-2.5">
+                                    <div class="w-12 h-12 bg-gradient-to-tr from-saffron-500 to-amber-400 rounded-xl mx-auto flex items-center justify-center shadow-md shadow-saffron-500/20">
+                                        <span class="material-icons-round text-white text-2xl">restaurant</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-extrabold text-sm text-slate-900">MessMate App</h3>
+                                        <p class="text-[9px] font-mono text-slate-400">Smart Campus Dining • v2.1.0</p>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500 leading-relaxed">
+                                        The ultimate digital dining ecosystem built to eliminate queues, manage monthly plans, and connect diners directly with kitchen management.
+                                    </p>
+                                </div>
+
+                                <!-- Core Features list inside Mockup -->
+                                <div class="space-y-2">
+                                    <h4 class="font-display font-bold text-[10px] text-slate-400 uppercase tracking-wider pl-1">Key Advantages</h4>
+                                    
+                                    <!-- Feature 1 -->
+                                    <div class="bg-white border border-slate-100 rounded-xl p-2.5 flex items-start gap-3 shadow-sm">
+                                        <div class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 flex-shrink-0">
+                                            <span class="material-icons-round text-sm">flash_on</span>
+                                        </div>
+                                        <div class="space-y-0.5">
+                                            <p class="font-bold text-slate-800 text-[11px]">Instant Validation</p>
+                                            <p class="text-[9px] text-slate-400">High-speed contactless QR and RFID digital passes.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Feature 2 -->
+                                    <div class="bg-white border border-slate-100 rounded-xl p-2.5 flex items-start gap-3 shadow-sm">
+                                        <div class="w-7 h-7 rounded-lg bg-saffron-50 flex items-center justify-center text-saffron-600 flex-shrink-0">
+                                            <span class="material-icons-round text-sm">restaurant_menu</span>
+                                        </div>
+                                        <div class="space-y-0.5">
+                                            <p class="font-bold text-slate-800 text-[11px]">Dynamic Menu Board</p>
+                                            <p class="text-[9px] text-slate-400">View real-time daily menus, special dishes, and pricing.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Feature 3 -->
+                                    <div class="bg-white border border-slate-100 rounded-xl p-2.5 flex items-start gap-3 shadow-sm">
+                                        <div class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                            <span class="material-icons-round text-sm">insights</span>
+                                        </div>
+                                        <div class="space-y-0.5">
+                                            <p class="font-bold text-slate-800 text-[11px]">Diner Feedback Logs</p>
+                                            <p class="text-[9px] text-slate-400">Submit star ratings and comments to improve food quality.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- App Performance Stats inside Mockup -->
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="bg-white border border-slate-100 rounded-xl p-2.5 text-center shadow-sm">
+                                        <p class="font-display font-extrabold text-sm text-saffron-500">99.9%</p>
+                                        <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Server Uptime</p>
+                                    </div>
+                                    <div class="bg-white border border-slate-100 rounded-xl p-2.5 text-center shadow-sm">
+                                        <p class="font-display font-extrabold text-sm text-slate-900">&lt; 1 sec</p>
+                                        <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Scan Response</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nav bar bottom -->
+                            <div class="h-12 bg-white border-t border-slate-100 flex items-center justify-around text-slate-400 flex-shrink-0">
+                                <span class="material-icons-round text-base text-saffron-500">explore</span>
+                                <span class="material-icons-round text-base">restaurant_menu</span>
+                                <span class="material-icons-round text-base">history</span>
+                                <span class="material-icons-round text-base">settings</span>
+                            </div>
+                        </div>
+
+                        <!-- Glowing Aura Backdrops -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-saffron-500/10 to-amber-500/10 blur-xl rounded-[48px] -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Founder Section -->
+        <section id="founder" class="max-w-7xl mx-auto px-6 pb-20">
+            <div class="relative overflow-hidden rounded-[2rem] bg-slate-900 px-6 py-10 sm:px-10 md:py-14 lg:px-16">
+                <div class="absolute -top-32 -right-24 w-80 h-80 rounded-full bg-saffron-500/20 blur-3xl"></div>
+                <div class="absolute -bottom-36 left-1/3 w-72 h-72 rounded-full bg-amber-300/10 blur-3xl"></div>
+
+                <div class="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                    <div class="lg:col-span-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                        <article class="group rounded-3xl border border-amber-200/40 bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-500 p-5 text-left shadow-xl shadow-orange-950/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-950/50">
+                            <div class="flex items-start justify-between">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/25 text-white shadow-md ring-1 ring-white/40">
+                                    <span class="material-icons-round text-2xl">person</span>
+                                </div>
+                                <span class="rounded-full bg-slate-950/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/30">Founder</span>
+                            </div>
+                            <div class="mt-7">
+                                <h3 class="font-display text-xl font-extrabold text-white drop-shadow-sm">Akshay Mahore</h3>
+                                <a href="mailto:akshaymahore002@gmail.com" class="mt-2 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-white transition-colors hover:text-slate-950">
+                                    <span class="material-icons-round text-base">mail</span>
+                                    akshaymahore002@gmail.com
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="group rounded-3xl border border-violet-200/30 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-700 p-5 text-left shadow-xl shadow-violet-950/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-950/50">
+                            <div class="flex items-start justify-between">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 text-white shadow-md ring-1 ring-white/30">
+                                    <span class="material-icons-round text-2xl">groups</span>
+                                </div>
+                                <span class="rounded-full bg-slate-950/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/30">Co-Founder</span>
+                            </div>
+                            <div class="mt-7">
+                                <h3 class="font-display text-xl font-extrabold text-white drop-shadow-sm">Mukesh Gondane</h3>
+                                <a href="mailto:mrmukeshgondane@gmail.com" class="mt-2 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-white transition-colors hover:text-slate-950">
+                                    <span class="material-icons-round text-base">mail</span>
+                                    mrmukeshgondane@gmail.com
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-saffron-400/25 bg-saffron-400/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-saffron-300">
+                            <span class="material-icons-round text-sm">emoji_objects</span>
+                            <span>Meet the Founder</span>
+                        </div>
+                        <div class="space-y-4">
+                            <h2 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+                                Built with a simple belief: campus dining should feel effortless.
+                            </h2>
+                            <p class="max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
+                                MessMate was created to bring students and campus canteens onto one seamless, reliable platform—making every meal easier to discover, manage, and enjoy.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-1 lg:justify-start">
+                            <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-100">
+                                <span class="material-icons-round text-base text-saffron-400">school</span>
+                                Student-first thinking
+                            </span>
+                            <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-100">
+                                <span class="material-icons-round text-base text-saffron-400">volunteer_activism</span>
+                                Better meals, together
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Download Center -->
+        <section id="download" class="max-w-7xl mx-auto px-6 py-12">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+                <!-- Abstract background glow -->
+                <div class="absolute -right-24 -bottom-24 w-80 h-80 bg-saffron-500/10 blur-3xl rounded-full"></div>
+
+                <div class="space-y-4 lg:max-w-xl">
+                    <h2 class="font-display font-extrabold text-2xl md:text-4xl">Ready to simplify your campus dining?</h2>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        Download the native MessMate Android app today. Setup takes under 60 seconds. View menus, store your unique QR sub code, and start feasting.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-xs text-slate-400">
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-icons-round text-emerald-400 text-sm">verified_user</span>
+                            <span>Secure APK File</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-icons-round text-indigo-400 text-sm">donut_large</span>
+                            <span>Size: ~5.4 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto z-10">
+                    <a href="/download-apk" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-saffron-500 hover:bg-saffron-600 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-lg shadow-saffron-500/20 text-base">
+                        <span class="material-icons-round text-xl">file_download</span>
+                        <span>Download APK Now</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-100">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact info (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-50 border border-saffron-100 text-saffron-700 text-xs font-extrabold uppercase tracking-wider">
+                        <span class="material-icons-round text-sm">contact_support</span>
+                        <span>Get In Touch</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-3xl md:text-4xl text-slate-900 leading-tight">
+                        We're Here to Assist You
+                    </h2>
+
+                    <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                        Have questions about integrating MessMate into your hostel block, or want to register a new campus mess canteen? Reach out to our central campus dining operations team.
+                    </p>
+
+                    <div class="space-y-4 pt-4 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-lg bg-saffron-50 border border-saffron-100 text-saffron-600 flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons-round text-lg">email</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Official Support Email</h4>
+                                <p class="text-slate-500">support.messmate@campus.edu</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons-round text-lg">phone</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Helpline Numbers</h4>
+                                <p class="text-slate-500">+91 (080) 4423-1100 / +91 98765-43210</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons-round text-lg">room</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Dining Operations Office</h4>
+                                <p class="text-slate-500">Hostel Administration Block, 2nd Floor, Campus Square</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+                    <h3 class="font-display font-bold text-xl text-slate-900">Send an Administrative Inquiry</h3>
+                    <p class="text-slate-500 text-xs md:text-sm">Inquiries are usually routed and answered by the central campus dining committee within 24 hours.</p>
+
+                    <!-- Mock contact submit success alert -->
+                    <div id="contact-success-msg" class="hidden bg-emerald-50 border border-emerald-100 text-emerald-700 p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+                        <span class="material-icons-round text-sm">check_circle</span>
+                        <span>Your administrative inquiry has been submitted successfully! We will get back to you shortly.</span>
+                    </div>
+
+                    <form id="landing-contact-form" onsubmit="event.preventDefault(); document.getElementById('contact-success-msg').classList.remove('hidden'); this.reset();" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Name</label>
+                                <input type="text" required placeholder="e.g. Riya Sharma" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Email</label>
+                                <input type="email" required placeholder="e.g. riya@campus.edu" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Inquiry Subject</label>
+                            <input type="text" required placeholder="e.g. Registering Ramanujan Block D Canteen" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Message Details</label>
+                            <textarea required rows="4" placeholder="Describe your inquiry, canteen specification or requirements here..." class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-saffron-500 hover:bg-saffron-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                            <span class="material-icons-round text-base">send</span>
+                            <span>Submit Administrative Inquiry</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Landing Footer -->
+        <footer class="border-t border-slate-100 bg-white py-8 text-center text-xs text-slate-400">
+            <p>© 2026 Campus Food Network - MessMate Integration Framework</p>
+        </footer>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 2. DASHBOARD APP CONTAINER -->
+    <!-- ========================================== -->
+    <div id="dashboard-app-container" class="hidden w-full h-screen overflow-hidden flex bg-cream">
+
+        <!-- Sidebar Left Drawer -->
+        <aside class="w-16 md:w-64 bg-slateDark text-slate-200 flex flex-col justify-between border-r border-slate-700 select-none z-10 transition-all duration-300">
+            <div>
+                <!-- Header Logo -->
+                <div class="h-20 flex items-center justify-center md:justify-start gap-3 px-4 md:px-6 border-b border-slate-700/60 overflow-hidden">
+                    <span class="material-icons-round text-saffron-500 text-2xl md:text-3xl animate-pulse">security</span>
+                    <span class="font-display font-bold text-lg text-white hidden md:inline tracking-wider">SA Cockpit</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="p-2 md:p-4 space-y-2">
+                    <button id="tab-analytics-btn" class="w-full flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-3 md:px-4 md:py-3 rounded-xl bg-saffron-500 text-white shadow-lg transition-all duration-200">
+                        <span class="material-icons-round">dashboard</span>
+                        <span class="text-[10px] md:text-sm font-semibold hidden md:inline">System Metrics</span>
+                    </button>
+
+                    <button id="tab-users-btn" class="w-full flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-3 md:px-4 md:py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200">
+                        <span class="material-icons-round">group</span>
+                        <span class="text-[10px] md:text-sm font-semibold hidden md:inline">Global Users</span>
+                    </button>
+
+                    <button id="tab-messes-btn" class="w-full flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-3 md:px-4 md:py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200">
+                        <span class="material-icons-round">restaurant</span>
+                        <span class="text-[10px] md:text-sm font-semibold hidden md:inline">Campus Messes</span>
+                    </button>
+
+                    <button id="tab-reviews-btn" class="w-full flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-3 md:px-4 md:py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200">
+                        <span class="material-icons-round">rate_review</span>
+                        <span class="text-[10px] md:text-sm font-semibold hidden md:inline">Student Reviews</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Footer / Version -->
+            <div class="p-4 md:p-6 border-t border-slate-700/60 hidden md:flex flex-col gap-1 text-xs text-slate-400">
+                <p class="font-bold text-white">Campus Food Network</p>
+                <p>Control Console v2.4</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Frame -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Nav Bar -->
+            <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 z-10">
+                <div class="flex flex-col">
+                    <h1 id="workspace-title" class="font-display font-bold text-base md:text-2xl text-slate-900">System Metrics Overview</h1>
+                    <p id="workspace-subtitle" class="text-[10px] md:text-sm text-slate-500 truncate max-w-[150px] sm:max-w-none">Real-time status metrics and service health telemetry</p>
+                </div>
+                
+                <div class="flex items-center gap-3 md:gap-4">
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Global Cloud Sync</span>
+                    </div>
+
+                    <!-- Secure Log Out Action button -->
+                    <button id="btn-web-logout" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all">
+                        <span class="material-icons-round text-sm">exit_to_app</span>
+                        <span class="hidden md:inline">Exit Console</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Panel -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 custom-scroll bg-[#FAF8F5]">
+
+                <!-- 1. SYSTEM METRICS VIEW (Active by default) -->
+                <section id="view-analytics" class="space-y-8 block">
+                    <!-- Metrics Card Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Downloads -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">App Downloads</span>
+                                <div id="metric-downloads" class="text-3xl font-display font-extrabold text-saffron-500 mt-2">1,248</div>
+                            </div>
+                            <button id="btn-simulate" class="mt-4 flex items-center justify-center gap-2 bg-saffron-50 text-saffron-700 text-xs font-bold py-2 px-3 rounded-xl hover:bg-saffron-100 transition-colors w-full">
+                                <span class="material-icons-round text-sm">bolt</span>
+                                <span>Simulate Installs (+30)</span>
+                            </button>
+                        </div>
+
+                        <!-- Active Users -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Users</span>
+                                <div id="metric-active" class="text-3xl font-display font-extrabold text-emerald-600 mt-2">432</div>
+                            </div>
+                            <div class="mt-4 text-xs text-slate-500 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                <span>Live HTTP Sockets Active</span>
+                            </div>
+                        </div>
+
+                        <!-- Mapped Messes -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mapped Canteens</span>
+                                <div id="metric-messes" class="text-3xl font-display font-extrabold text-slate-800 mt-2">4</div>
+                            </div>
+                            <div class="mt-4 text-xs text-slate-500 flex items-center gap-1.5">
+                                <span class="material-icons-round text-sm text-slate-400 font-bold">room</span>
+                                <span>Connected SQLite Cache</span>
+                            </div>
+                        </div>
+
+                        <!-- System Health -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">System Health</span>
+                                <div id="health-badge-container" class="mt-2">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                        <span>OPTIMAL</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button id="btn-toggle-health" class="mt-4 flex items-center justify-center gap-2 bg-slate-50 text-slate-700 text-xs font-bold py-2 px-3 rounded-xl hover:bg-slate-100 transition-colors w-full">
+                                <span class="material-icons-round text-sm">autorenew</span>
+                                <span>Toggle Server Mode</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bezier Chart Component -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-800">Weekly Installation Velocity</h3>
+                                <p class="text-xs text-slate-500">Historical registration trends & connection density</p>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-400">July 2026</span>
+                        </div>
+                        <!-- Chart canvas inside div -->
+                        <div class="w-full relative h-48 md:h-64">
+                            <canvas id="chartCanvas" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live System Terminal Log -->
+                    <div class="bg-slateDark rounded-2xl p-6 border border-slate-800 shadow-lg flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-icons-round text-slate-400">terminal</span>
+                                <h3 class="font-mono text-sm font-bold text-slate-200">System Logs Core Daemon</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                <span class="font-mono text-xs text-emerald-400">Listening to events...</span>
+                            </div>
+                        </div>
+                        <!-- Console Area -->
+                        <div id="terminal-console" class="h-44 overflow-y-auto font-mono text-xs text-slate-300 space-y-2 bg-slate-950 p-4 rounded-xl border border-slate-800 custom-scroll">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. GLOBAL USERS DIRECTORY VIEW -->
+                <section id="view-users" class="space-y-6 hidden">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto flex-1 max-w-lg">
+                            <!-- Search Box -->
+                            <div class="relative flex-1">
+                                <span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                                <input type="text" id="user-search" placeholder="Search accounts by name, email or mobile..." class="w-full bg-white border border-slate-200 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Right Action Button -->
+                        <button id="btn-add-user" class="flex items-center gap-2 bg-saffron-500 text-white rounded-xl py-2.5 px-4 text-sm font-bold shadow-lg shadow-saffron-500/10 hover:bg-saffron-600 transition-colors">
+                            <span class="material-icons-round text-sm">person_add</span>
+                            <span>Register User</span>
+                        </button>
+                    </div>
+
+                    <!-- Role Filters -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button id="filter-user-all" class="px-4 py-1.5 rounded-full text-xs font-bold bg-saffron-500 text-white shadow-sm border border-saffron-500 transition-all">All Accounts</button>
+                        <button id="filter-user-student" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Students</button>
+                        <button id="filter-user-owner" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Mess Owners</button>
+                    </div>
+
+                    <!-- Accounts Table Layout -->
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto custom-scroll">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-100">
+                                        <th class="py-4 px-6">Name</th>
+                                        <th class="py-4 px-6">Role</th>
+                                        <th class="py-4 px-6">Mobile Contact</th>
+                                        <th class="py-4 px-6">Hostel Block</th>
+                                        <th class="py-4 px-6">Dietary Preference</th>
+                                        <th class="py-4 px-6">Status</th>
+                                        <th class="py-4 px-6 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body" class="text-sm divide-y divide-slate-100">
+                                    <!-- Filled dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CAMPUS MESSES MANAGEMENT VIEW -->
+                <section id="view-messes" class="space-y-6 hidden">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">Canteen Directory Control</h2>
+                            <p class="text-xs text-slate-500">Activate canteens, edit descriptions, adjust pricing tiers</p>
+                        </div>
+                        <button id="btn-add-mess" class="flex items-center gap-2 bg-saffron-500 text-white rounded-xl py-2.5 px-4 text-sm font-bold shadow-lg hover:bg-saffron-600 transition-colors">
+                            <span class="material-icons-round text-sm">storefront</span>
+                            <span>Register Canteen</span>
+                        </button>
+                    </div>
+
+                    <!-- Canteens Grid -->
+                    <div id="messes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Filled dynamically -->
+                    </div>
+                </section>
+
+                <!-- 4. STUDENT REVIEWS VIEW -->
+                <section id="view-reviews" class="space-y-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="reviews-grid">
+                        <!-- Filled dynamically -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- REGISTER USER MODAL -->
+    <div id="add-user-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-100 flex flex-col overflow-hidden max-h-[90vh]">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-display font-bold text-lg text-slate-900">Register New Network User</h3>
+                <button id="modal-user-close" class="material-icons-round text-slate-400 hover:text-slate-600">close</button>
+            </div>
+            
+            <form id="add-user-form" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Full Name</label>
+                    <input type="text" id="form-user-name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Mobile Number (+91)</label>
+                    <input type="text" id="form-user-phone" placeholder="+91 XXXXX XXXXX" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Email Address</label>
+                    <input type="email" id="form-user-email" placeholder="student@campus.edu" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Account Role</label>
+                    <select id="form-user-role" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                        <option value="student">Student</option>
+                        <option value="owner">Mess Owner</option>
+                    </select>
+                </div>
+
+                <!-- Student specific fields -->
+                <div id="student-only-fields" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Hostel block name</label>
+                        <input type="text" id="form-user-hostel" value="Ramanujan Hostel" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Dietary preference</label>
+                        <select id="form-user-diet" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                            <option value="any">ANY (Multi-Cuisine)</option>
+                            <option value="veg">VEG ONLY</option>
+                            <option value="non-veg">NON-VEG OK</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex gap-3">
+                    <button type="button" id="modal-user-cancel" class="flex-1 border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-2.5 px-4 rounded-xl text-sm transition-all">Cancel</button>
+                    <button type="submit" class="flex-1 bg-saffron-500 hover:bg-saffron-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md shadow-saffron-500/10">Register Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER CANTEEN / MESS MODAL -->
+    <div id="add-mess-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-100 flex flex-col overflow-hidden max-h-[90vh]">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-display font-bold text-lg text-slate-900">Register New Campus Canteen</h3>
+                <button id="modal-mess-close" class="material-icons-round text-slate-400 hover:text-slate-600">close</button>
+            </div>
+            
+            <form id="add-mess-form" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Canteen Name</label>
+                    <input type="text" id="form-mess-name" required placeholder="e.g. Annapurna Veg Mess" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Owner ID / Contact ID</label>
+                    <input type="text" id="form-mess-owner" placeholder="e.g. +91 98765 11111" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Description</label>
+                    <textarea id="form-mess-desc" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500"></textarea>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Campus Address Location</label>
+                    <input type="text" id="form-mess-address" placeholder="e.g. Hostel block C corridor" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Monthly Price (₹)</label>
+                        <input type="number" id="form-mess-price" value="3000" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Cuisine Tags</label>
+                        <input type="text" id="form-mess-cuisine" value="Veg, North Indian" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex gap-3">
+                    <button type="button" id="modal-mess-cancel" class="flex-1 border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-2.5 px-4 rounded-xl text-sm transition-all">Cancel</button>
+                    <button type="submit" class="flex-1 bg-saffron-500 hover:bg-saffron-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md">Register Canteen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN SECURE LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 flex flex-col overflow-hidden max-h-[90vh]">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <span class="material-icons-round text-saffron-500">security</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Secure Admin Console</h3>
+                </div>
+                <button id="modal-login-close" class="material-icons-round text-slate-400 hover:text-slate-600">close</button>
+            </div>
+            
+            <div class="p-6 space-y-6 overflow-y-auto custom-scroll flex-1">
+                <div class="text-center space-y-1">
+                    <p class="text-slate-500 text-sm">Enter administrator credentials to authenticate and access the central cockpit dashboard.</p>
+                </div>
+
+                <!-- Error Toast inside form -->
+                <div id="login-error-msg" class="hidden bg-rose-50 border border-rose-100 text-rose-700 p-3 rounded-xl text-xs font-semibold flex items-center gap-2">
+                    <span class="material-icons-round text-sm animate-pulse">error</span>
+                    <span>Invalid administrator credentials. Please check and retry.</span>
+                </div>
+
+                <form id="admin-login-form" class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Username ID</label>
+                        <div class="relative">
+                            <span class="material-icons-round absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">person</span>
+                            <input type="text" id="admin-username" required placeholder="admin" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Security Password</label>
+                        <div class="relative">
+                            <span class="material-icons-round absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">vpn_key</span>
+                            <input type="password" id="admin-password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:bg-white focus:border-saffron-500">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex gap-3">
+                        <button type="button" id="modal-login-cancel" class="flex-1 border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-2.5 px-4 rounded-xl text-sm transition-all">Cancel</button>
+                        <button type="submit" class="flex-1 bg-saffron-500 hover:bg-saffron-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md shadow-saffron-500/10 flex items-center justify-center gap-2">
+                            <span class="material-icons-round text-base">login</span>
+                            <span>Authenticate</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="pt-4 border-t border-slate-100 flex flex-col items-center gap-1.5 text-xs text-slate-400 text-center">
+                    <p class="font-bold text-slate-600 uppercase tracking-wider text-[10px]">Demo credentials advisory</p>
+                    <p>Use username <span class="font-mono bg-slate-100 text-slate-700 px-1 rounded block sm:inline">admin</span> and password <span class="font-mono bg-slate-100 text-slate-700 px-1 rounded block sm:inline">admin</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CLIENT DASHBOARD SCRIPT -->
+    <script src="app.js"></script>
+
+    <!-- RESPONSIVE MOBILE MENU SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuDrawer = mobileMenu ? mobileMenu.querySelector('.transform') : null;
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            const openMenu = () => {
+                if (mobileMenu && mobileMenuDrawer) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100');
+                    mobileMenuDrawer.classList.remove('translate-x-full');
+                }
+            };
+
+            const closeMenu = () => {
+                if (mobileMenu && mobileMenuDrawer) {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100');
+                    mobileMenuDrawer.classList.add('translate-x-full');
+                }
+            };
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+            if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeMenu);
+            
+            if (mobileMenu) {
+                mobileMenu.addEventListener('click', (e) => {
+                    if (e.target === mobileMenu) closeMenu();
+                });
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+    </script>
+</body>
+</html>

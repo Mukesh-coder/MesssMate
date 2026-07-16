@@ -1,0 +1,12 @@
+{
+  "name": "super-admin-dashboard",
+  "version": "1.0.0",
+  "description": "Super Admin Web Cockpit for Campus Mess Network",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
